@@ -1,0 +1,1 @@
+"""RECEIPTS classroom network."""

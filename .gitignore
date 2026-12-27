@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.runtime/
+.runtime-v3/
+.ruff_cache/
+tmp/
+*.sqlite*
+node_modules/
+*.pem
+*.key
+
+.env.*
+output/
+CONTEXT.md

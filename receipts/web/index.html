@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Receipts · Agent network</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+    <link rel="stylesheet" href="/static/studio.css" />
+    <script defer src="/static/studio.js"></script>
+  </head>
+  <body>
+    <dialog id="auth">
+      <form id="signin">
+        <div class="eyebrow">Receipts · Teacher workspace</div>
+        <h2>Sign in</h2>
+        <label
+          >Email<input type="email" id="email" autocomplete="username" required
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            id="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <p id="authError" role="alert"></p>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+    </dialog>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="34" height="36" viewBox="0 0 34 36">
+            <path fill="#354ff4" d="M2 2h30v31l-5-3-5 3-5-3-5 3-5-3-5 3z" />
+            <path
+              stroke="white"
+              stroke-width="2.6"
+              d="M9 10h16M9 16h10M9 22h14"
+            /></svg
+          >Receipts
+        </div>
+        <nav aria-label="Workspace">
+          <button data-tab="studio" class="selected">Create</button>
+          <button data-tab="network">Agents &amp; maths</button
+          ><button data-tab="quizzes">Library</button>
+          <button data-tab="trust">Trust &amp; log</button
+          ><button data-tab="checks">Safety checks</button>
+        </nav>
+        <span id="connection" class="pill">Connecting</span
+        ><button id="pause" class="danger" disabled>Stop all</button>
+        <button id="logout" hidden>Sign out</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="alert"></div>
+      <section id="studio">
+        <div class="intro">
+          <div>
+            <div class="eyebrow">
+              Teacher workspace &nbsp; / &nbsp;
+              <span id="provider">AI assessment</span>
+            </div>
+            <h1>Create an assessment</h1>
+          </div>
+          <button id="maths">Try offline maths →</button>
+        </div>
+        <div class="bench">
+          <div>
+            <article class="panel book">
+              <div class="sectionTitle">
+                <h3>1 &nbsp; Source material</h3>
+                <a href="/api/sample" target="_blank">Preview sample ↗</a>
+              </div>
+              <div class="pad">
+                <label id="drop"
+                  ><input
+                    type="file"
+                    id="pdf"
+                    accept="application/pdf"
+                    class="sr"
+                  />
+                  <svg
+                    viewBox="0 0 48 48"
+                    width="44"
+                    height="44"
+                    aria-hidden="true"
+                  >
+                    <path fill="#d9e1ff" d="M9 2h20l10 10v32H9z" />
+                    <path
+                      d="M29 2v11h10M24 36V19m-7 7 7-7 7 7"
+                      fill="none"
+                      stroke="#3449d2"
+                      stroke-width="3"
+                    />
+                  </svg>
+                  <span
+                    ><b>Choose a textbook PDF</b> or drop it here<small
+                      >English text · 10 MB max · Up to 80 pages</small
+                    ></span
+                  ></label
+                >
+                <div class="sourceRow">
+                  <select id="doc" aria-label="Saved PDF">
+                    <option value="">Saved documents</option></select
+                  ><button id="useSample">Use sample chapter</button>
+                </div>
+                <div id="doclink"></div>
+              </div>
+            </article>
+            <article class="panel book">
+              <div class="sectionTitle">
+                <h3>2 &nbsp; Question settings</h3>
+                <span class="tag" id="engine">Connecting</span>
+              </div>
+              <div class="pad">
+                <div class="fields">
+                  <label
+                    >Grade<input
+                      id="grade"
+                      type="number"
+                      min="3"
+                      max="12"
+                      value="8"
+                  /></label>
+                  <label
+                    >Questions<input
+                      id="num"
+                      type="number"
+                      min="1"
+                      max="10"
+                      value="5"
+                  /></label>
+                  <label
+                    >Format<select id="format">
+                      <option>Mixed</option>
+                      <option>Multiple choice</option>
+                      <option>Short answer</option>
+                    </select></label
+                  >
+                </div>
+                <div class="fields levels">
+                  <label
+                    >Easy<input
+                      id="easy"
+                      type="number"
+                      min="0"
+                      value="2" /></label
+                  ><label
+                    >Medium<input
+                      id="medium"
+                      type="number"
+                      value="2"
+                      readonly /></label
+                  ><label
+                    >Hard<input id="hard" type="number" min="0" value="1"
+                  /></label>
+                </div>
+                <label
+                  >Topic or instructions <small>Optional</small
+                  ><input
+                    id="focus"
+                    maxlength="180"
+                    placeholder="e.g. Focus on how the school saves water"
+                /></label>
+                <button disabled id="generate" class="primary">
+                  Generate assessment →
+                </button>
+                <p>
+                  <span id="privacy">Review the wording before sharing.</span>
+                </p>
+              </div>
+            </article>
+          </div>
+          <div>
+            <article class="map">
+              <div class="flag">AGENT NETWORK</div>
+              <div id="graph"></div>
+            </article>
+            <div id="progress"></div>
+            <article class="panel book">
+              <div class="sectionTitle">
+                <h3>Decision log</h3>
+                <span class="live">LIVE</span>
+              </div>
+              <div id="feed"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="network" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Teacher workspace</div>
+            <h1>Agent network</h1>
+          </div>
+          <div id="totals"></div>
+        </div>
+        <div class="grid">
+          <div class="left">
+            <article class="hero">
+              <div class="copy">
+                <div class="flag">GRADE 8 &nbsp; / &nbsp; MATHEMATICS</div>
+                <h2>Build a verified quiz</h2>
+                <p>
+                  Atlas finds a writer and an independent solver to create five
+                  two-step word problems.
+                </p>
+                <div class="row">
+                  <label for="theme" class="sr">Quiz theme</label
+                  ><select id="theme">
+                    <option value="School">School supplies</option>
+                    <option value="Market">Fruit market</option>
+                    <option value="Sports">Sports club</option></select
+                  ><button class="primary" id="start" disabled>
+                    Run quiz &nbsp; →
+                  </button>
+                </div>
+                <label class="option"
+                  ><input type="checkbox" id="peer" /> Add peer review</label
+                >
+                <label class="option" id="modelLabel" hidden
+                  ><input type="checkbox" id="model" /> Local AI rewrite</label
+                >
+              </div>
+              <svg class="art" viewBox="0 0 280 270" aria-hidden="true">
+                <defs>
+                  <pattern
+                    id="dots"
+                    width="14"
+                    height="14"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="4" cy="4" r=".9" fill="#8190ff" opacity=".55" />
+                  </pattern>
+                </defs>
+                <rect width="280" height="270" fill="url(#dots)" />
+                <g stroke="#788afc" fill="none">
+                  <ellipse
+                    cx="147"
+                    cy="142"
+                    rx="122"
+                    ry="79"
+                    transform="rotate(-32 147 142)"
+                    stroke-dasharray="4 5"
+                  />
+                  <path
+                    d="M24 79h20m-10-10v20M236 60h14m-7-7v14M87 224h14m-7-7v14"
+                    stroke-width="2"
+                  />
+                </g>
+                <g transform="rotate(12 155 130)">
+                  <rect
+                    x="83"
+                    y="55"
+                    width="123"
+                    height="160"
+                    rx="9"
+                    fill="#4254de"
+                    transform="rotate(-26 145 135)"
+                  />
+                  <rect
+                    x="85"
+                    y="45"
+                    width="123"
+                    height="160"
+                    rx="9"
+                    fill="#92a3ff"
+                    transform="rotate(-13 145 135)"
+                  />
+                  <path
+                    fill="#f8f9ff"
+                    d="M93 42h91l32 32v129l-11-6-11 6-11-6-11 6-11-6-11 6-11-6-11 6-11-6-11 6-13-6z"
+                  />
+                  <path fill="#bdcaff" d="M184 42v32h32" />
+                  <path
+                    stroke="#4963f2"
+                    stroke-width="6"
+                    d="M110 70h44M110 87h69"
+                  />
+                  <path
+                    stroke="#c0caff"
+                    stroke-width="5"
+                    d="M110 122h84M110 139h69M110 156h80M110 173h38"
+                  />
+                  <path
+                    d="M110 105h85"
+                    stroke="#7e8adb"
+                    stroke-dasharray="3 3"
+                  />
+                </g>
+                <circle
+                  cx="203"
+                  cy="177"
+                  r="37"
+                  fill="#80f1c8"
+                  stroke="#192454"
+                  stroke-width="5"
+                />
+                <path
+                  d="m187 177 11 11 21-24"
+                  fill="none"
+                  stroke="#143d43"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </article>
+            <div id="run"></div>
+            <article class="panel">
+              <div class="sectionTitle">
+                <h3>Agent roster</h3>
+                <span id="count"></span>
+              </div>
+              <div id="cards"></div>
+            </article>
+          </div>
+          <article class="panel activity">
+            <div class="sectionTitle">
+              <h3>Activity</h3>
+              <span class="live" id="live">LIVE</span>
+            </div>
+            <div id="events"></div>
+          </article>
+        </div>
+      </section>
+      <section id="trust" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Verified contracts</div>
+            <h1>Trust &amp; decision log</h1>
+          </div>
+        </div>
+        <div class="bench">
+          <div>
+            <article class="panel book">
+              <div class="sectionTitle"><h3>Worker reputation</h3></div>
+              <div class="pad" id="scores"></div>
+            </article>
+            <article class="panel book">
+              <div class="sectionTitle"><h3>Credit history</h3></div>
+              <div class="pad" id="ledger"></div>
+            </article>
+          </div>
+          <article class="panel book">
+            <div class="sectionTitle">
+              <h3>Recent decisions</h3>
+              <select id="actor" aria-label="Filter by actor"></select>
+            </div>
+            <div id="audit"></div>
+          </article>
+        </div>
+      </section>
+      <section id="quizzes" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Teacher workspace</div>
+            <h1>Library</h1>
+          </div>
+        </div>
+        <article class="panel book">
+          <div class="sectionTitle"><h3>Textbooks</h3></div>
+          <div id="books" class="pad"></div>
+        </article>
+        <h3>Assessments</h3>
+        <p>
+          Last 30 runs · Approve a reviewed draft within 30 minutes of starting
+          to release it.
+        </p>
+        <div id="library"></div>
+      </section>
+      <section id="checks" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Isolated local fixtures</div>
+            <h1>Safety checks</h1>
+          </div>
+          <button class="primary" data-case="all">Run all checks</button>
+        </div>
+        <p>
+          Each check uses a temporary classroom. Your agents and receipts stay
+          unchanged.
+        </p>
+        <div id="cases"></div>
+      </section>
+      <footer>
+        Receipts &nbsp; / &nbsp; Dumroo 2026
+        <span>Teacher workspace · Fictional profiles</span>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <button class="close" aria-label="Close" id="close">×</button>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>
