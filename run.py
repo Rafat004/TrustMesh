@@ -5,7 +5,7 @@ import sys
 from receipts.cases import CASES, run_case
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="RECEIPTS local classroom")
+    parser = argparse.ArgumentParser(description="TrustMesh local classroom")
     parser.add_argument(
         "action", choices=["serve", "check"], default="serve", nargs="?"
     )

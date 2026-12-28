@@ -1,1 +1,1 @@
-"""RECEIPTS classroom network."""
+"""TrustMesh classroom network."""

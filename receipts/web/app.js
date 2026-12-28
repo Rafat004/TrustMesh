@@ -208,7 +208,7 @@ function profile(n) {
         c.stopped ? "Resume agent" : "Stop agent",
         c.stopped ? "primary" : "danger",
       ) +
-      "<h2>Receipts</h2>" +
+      "<h2>Work receipts</h2>" +
       (receipts
         .map(
           (r) =>

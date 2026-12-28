@@ -1,4 +1,4 @@
-# Deploying Receipts
+# Deploying TrustMesh
 
 Use one free Render web service and one Supabase project. The browser and API share one origin. The server binds to the hosting port and refuses to boot in hosted mode without the required configuration.
 

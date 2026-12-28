@@ -26,6 +26,14 @@ def source_pdf():
     )
 
 
+def test_trustmesh_pdf_and_legacy_sample():
+    pages = extract(sample())
+    assert all(page.startswith("TrustMesh /") for page in pages)
+    old = [page.replace("TrustMesh /", "RECEIPTS /") for page in pages]
+    assert passages(pages, "") == passages(old, "")
+    assert all("TrustMesh" not in item["quote"] for item in passages(pages, ""))
+
+
 def settings(doc):
     return {
         "document": doc,

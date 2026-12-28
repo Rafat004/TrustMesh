@@ -49,7 +49,7 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
         else Hub(root or os.getenv("RECEIPTS_HOME", ".runtime-v3"), delay)
     )
     provider = "openrouter" if remote else "ollama"
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="TrustMesh", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.hub = local
     app.add_middleware(
         TrustedHostMiddleware,

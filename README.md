@@ -1,4 +1,4 @@
-# Receipts · a teacher-controlled AI agent network
+# TrustMesh · a teacher-controlled AI agent network
 
 Choose a textbook chapter and watch a team build an assessment. Every draft has evidence, a second answer and a teacher decision before any credit is awarded. A separate three-agent maths workflow works without an LLM. Use fictional classroom material only.
 

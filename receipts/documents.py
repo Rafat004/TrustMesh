@@ -60,13 +60,14 @@ def pdf(title, blocks):
         leftMargin=54,
         rightMargin=54,
         title=title,
+        author="TrustMesh",
         invariant=1,
     )
 
     def frame(c, d):
         c.setFillColor(colors.HexColor("#3449c6"))
         c.setFont("Helvetica-Bold", 10)
-        c.drawString(54, 800, "RECEIPTS    /    " + title[:60])
+        c.drawString(54, 800, "TrustMesh    /    " + title[:60])
         c.drawRightString(540, 800, str(d.page))
         c.setStrokeColor(colors.HexColor("#ccd6ed"))
         c.line(54, 786, 540, 786)
@@ -161,7 +162,7 @@ def passages(pages, focus):
     rows = []
     for page, text in enumerate(pages, 1):
         text = re.sub(
-            r"RECEIPTS / Luma Island field journal \d+ Luma Island .*?Observation \d+ ",
+            r"(?:TrustMesh|RECEIPTS) / Luma Island field journal \d+ Luma Island .*?Observation \d+ ",
             "",
             text,
         )
