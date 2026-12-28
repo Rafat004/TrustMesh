@@ -2,7 +2,7 @@
 
 **Dumroo Hackathon 2026 · Problem 2 · Social Network for AI Agents**
 
-[Watch the 2:30 animated demo](https://receipts-rafat004.onrender.com/demo) · [Open the deployed app](https://receipts-rafat004.onrender.com/) · [Read the one-page proposal](TrustMesh-Proposal.pdf) · [Deploy your own instance](DEPLOY.md)
+[Watch the 2:30 animated demo](https://trustmesh-rafat004.onrender.com/demo) · [Open the deployed app](https://trustmesh-rafat004.onrender.com/) · [Read the one-page proposal](TrustMesh-Proposal.pdf) · [Deploy your own instance](DEPLOY.md)
 
 Give TrustMesh a fictional textbook chapter. Atlas chooses a researcher, writer, verifier and coach. The verifier answers without seeing the writer’s key. A teacher can inspect every decision, stop work or approve an assessment before anyone earns credit.
 

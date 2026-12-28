@@ -25,6 +25,14 @@ if __name__ == "__main__":
 
     load_dotenv(interpolate=False)
     hosted = os.getenv("RECEIPTS_DEPLOY") == "render" or os.getenv("RENDER") == "true"
+    if (
+        hosted
+        and os.getenv("RENDER_EXTERNAL_HOSTNAME") == "receipts-rafat004.onrender.com"
+    ):
+        from TrustMesh.redirect import app
+
+        uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
+        sys.exit(0)
     remote = (
         hosted
         or os.getenv(

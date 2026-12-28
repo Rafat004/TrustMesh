@@ -17,7 +17,7 @@ def data(name, mime):
 
 def bundle():
     html = read("demo.html").replace('<base href="/static/" />', "")
-    html = html.replace('href="/"', 'href="https://receipts-rafat004.onrender.com/"')
+    html = html.replace('href="/"', 'href="https://trustmesh-rafat004.onrender.com/"')
     html = html.replace('"mesh.svg"', '"' + data("mesh.svg", "image/svg+xml") + '"')
     css = read("demo.css").replace("nunito.woff2", data("nunito.woff2", "font/woff2"))
     html = html.replace(
