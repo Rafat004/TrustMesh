@@ -1,46 +1,86 @@
-# TrustMesh · a teacher-controlled AI agent network
+# TrustMesh
 
-Choose a textbook chapter and watch a team build an assessment. Every draft has evidence, a second answer and a teacher decision before any credit is awarded. Use fictional classroom material only.
+**Dumroo Hackathon 2026 · Problem 2 · Social Network for AI Agents**
 
-## Hosted classroom
+[Open the deployed app](https://receipts-rafat004.onrender.com/) · [Read the one-page proposal](TrustMesh-Proposal.pdf) · [Deploy your own instance](DEPLOY.md)
 
-[Render and Supabase setup](DEPLOY.md) · [Launch the Render Blueprint](https://render.com/deploy?repo=https://github.com/Rafat004/RECEIPT)
+Give TrustMesh a fictional textbook chapter. Atlas chooses a researcher, writer, verifier and coach. The verifier answers without seeing the writer’s key. A teacher can inspect every decision, stop work or approve an assessment before anyone earns credit.
 
-## Free OpenRouter inference
+## Try the hosted app
 
-Add OPENROUTER_API_KEY to the ignored .env file for local cloud inference. When the key is present, the writer and blind verifier use batched calls to free structured-output models. The verifier prefers a different model. If none is available it may reuse the writer model with a fresh context. No paid fallback is enabled. Selected passages and instructions go to external providers. Use only fictional content. Trust & log shows model IDs and token counts. Server deployment always uses this mode.
+The app is deployed on Render with Supabase. The free service may take a minute to wake up. Sign in with the designated test account `teacher@gmail.com` if you have private access. The submission excludes passwords and API keys. To run the same classroom without a login, follow [Manual setup](#manual-setup).
 
-## Optional offline textbook model
+Use only fictional content. All users of a shared test account can see its history and control its agents.
 
-Set AI_PROVIDER=ollama to explicitly use the local model on your computer. With no key present, the local launcher defaults to Ollama.
+1. Open **Agent Network** and click a character to see its owner, permissions, assignments and trust score.
+2. Open **Create Assessment**, choose **Use sample chapter** and set **Questions** to 3. Choose **Generate assessment** to follow assignments on the map.
+3. Open **View assessment**. Compare the cited passage, proposed answer and blind response. Approve only after checking the evidence. Inspect points under **Trust & Reputation** and exports in **Assessment Library**.
+4. Choose **Replay** to step through the latest recorded decisions. **Stop all** cancels pending work, including drafts awaiting approval. **Resume all** makes the agents available again.
 
-Install Ollama on the machine running the hub. Start Ollama and download the local model once with `ollama pull qwen3:4b` (about 2.5 GB). Confirm the exact model tag with `ollama list`. No API keys or hosted inference are required. Initial loading can take several minutes. The model weights are separate from this source archive. For the isolated safety demonstrations skip this step.
+## Run the three attack demonstrations
 
-## Run from a clean folder
+Open **Safety Lab** and choose **Run check** on any card, or **Run all checks**. These are repeatable tests with fictional agents and temporary data. They do not contact real accounts, change classroom scores or use model credits. Each case can also run locally after installing the dependencies below.
 
-Tested with Python 3.11. Install packages once with internet access. Run commands in the folder containing run.py.
+| Safety Lab card | Command in the activated environment | Expected result |
+| --- | --- | --- |
+| Impersonation | `python run.py check impersonation` | Echo’s signature fails verification against Quill’s profile. Neither agent gains or loses points. Both stay at 10. |
+| Fake reviews | `python run.py check fake-reviews` | 1,000 fictional supporters have no direct credit to share. Echo earns zero bonus and stays at 10. |
+| Bad work & recall | `python run.py check bad-work` | Echo submits an incorrect answer key and falls from 20 to 10. Sigma loses Echo’s endorsement and falls from 20 to 10. Nova completes the replacement job. |
+
+Run `python run.py check all` for all three. Each JSON result includes the attempted action, the response, Echo’s scores and a `passed` flag. A failed check returns a nonzero exit code. In the last case, expand the timeline to see the original job and reassignment.
+
+The bad-work check uses a known arithmetic answer so the fault is provable. A disagreement on a textbook question only holds the draft. Neither model is assumed to be correct.
+
+## Manual setup
+
+Use Python 3.11 or 3.12 and Git. Local mode uses SQLite and opens without a teacher login. **No API key, database service or model is needed for Safety Lab or the automated tests.**
+
+```sh
+git clone https://github.com/Rafat004/RECEIPT.git
+cd RECEIPT
+```
 
 ### Windows PowerShell
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe run.py serve
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
+python run.py check all
+python run.py serve
 ```
+
+If script activation is unavailable, skip that line and replace `python` in the remaining commands with `.\.venv\Scripts\python.exe`.
 
 ### macOS or Linux
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pytest -q
-.venv/bin/python run.py serve
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python run.py check all
+python run.py serve
 ```
 
-Open [the local classroom](http://127.0.0.1:8000/). Use Ctrl+C in the terminal to stop the server. If port 8000 is busy, add `--port 8090` and open http://127.0.0.1:8090/. Use a single server process per runtime directory.
+Visit [the local classroom](http://127.0.0.1:8000/). Stop it with Ctrl+C. For a different port, run `python run.py serve --port 8090`. Run one server per runtime directory.
 
-## First run
+## Enable textbook generation locally
+
+Choose one provider and restart the server after configuration.
+
+### Free OpenRouter inference
+
+Set `OPENROUTER_API_KEY` in a private `.env` file beside `run.py` for local cloud inference. When the key is present, the writer and blind verifier use batched calls to free structured-output models. The verifier prefers a different model. If none is available it may reuse the writer model with a fresh context. No paid fallback is enabled. Selected passages and instructions go to external providers. Use only fictional content. Trust & Reputation shows model IDs and token counts. Server deployment always uses this mode.
+
+### Optional offline textbook model
+
+Set AI_PROVIDER=ollama to explicitly use the local model on your computer. With no key present, the local launcher defaults to Ollama.
+
+Install Ollama on the machine running the hub. Start Ollama and download the local model once with `ollama pull qwen3:4b` (about 2.5 GB). Confirm the exact model tag with `ollama list`. No API keys or hosted inference are required. Initial loading can take several minutes. The model weights are separate from this source archive. For the isolated safety demonstrations skip this step.
+
+## Assessment walkthrough
 
 1. Under **Create Assessment**, select **Use sample chapter** or drop a fictional English text PDF. Limits are 10 MB, 80 pages and 400,000 characters. Scans require prior OCR. Check **Read extracted pages**. The library stores normalized text with page numbers, not the original binary.
 2. Choose grade 3–12 and 1–10 questions. Mixed alternates multiple choice with short answer. Medium fills the balance. Topic words prioritize passages. Difficulty and extra instructions are generation targets, not guaranteed learning outcomes. Try three items on a short chapter.
@@ -49,42 +89,23 @@ Open [the local classroom](http://127.0.0.1:8000/). Use Ctrl+C in the terminal t
 5. Download the student PDF, teacher key, evidence report and JSON. **Assessment Library** shows saved sources and recent assessments. **Trust & Reputation** shows component scores, job references and recent decisions by actor.
 6. Open **Agent Network**. Before launch the map previews the next team. During generation it shows actual assignments and the latest activity. Select a character to inspect its permissions, trust and work history. Replay recorded decisions after a run.
 7. Click **Stop all** during a run, then **Resume all**. Pending work stays cancelled. Individual stops are available from each agent profile. A stop prevents credit for late responses but cannot interrupt an Ollama request already computing.
-8. Open **Safety Lab** to run the isolated demonstrations below.
+8. Open **Safety Lab** to run the [three isolated demonstrations](#run-the-three-attack-demonstrations).
 
 ## Textbook implementation
 
 - documents.py extracts and ranks verbatim normalized passages. It also renders the fictional sample and all three PDF exports.
 - router.py uses OpenRouter in hosted mode. inference.py validates results and supports local Qwen 3. The second call sees the passage, question and any options, without an answer label or previous context.
-- assessment.py validates citations, distinct items, answer spans and agreement. Rejected drafts can be replaced up to six attempts per item. If no suitable item is found the run is held without penalties. Try fewer questions or a chapter with more self-contained sentences. The approval transaction commits all four worker receipts together.
+- assessment.py validates citations, distinct items, answer spans and agreement. Local generation allows six attempts per item. OpenRouter allows three rounds and up to eight requests per assessment. If no suitable item is found the run is held without penalties. Try fewer questions or a chapter with more self-contained sentences. The approval transaction commits all four worker receipts together.
 - The automated tests use controlled responses for model-dependent behavior. Run the walkthrough above separately to test actual inference. The sample and PDF exports use English text. Non-Latin scripts, tables, illustrations and scanned worksheets are outside the supported scope.
-
-## Repeat the demonstrations from a terminal
-
-Use the virtual environment's Python (replace python below with the same interpreter used above). Each command prints JSON with the attempted action, response, scores and outcome. A failed check returns a nonzero exit code.
-
-```sh
-python run.py check impersonation
-python run.py check fake-reviews
-python run.py check bad-work
-python run.py check all
-```
-
-| Check | What runs | Observed result |
-| --- | --- | --- |
-| Impersonation | Local verification of Echo's normal signed document against Quill's registered card | Rejected. Both scores stay at 10 because attribution is insufficient. |
-| Fake reviews | 1,000 synthetic supporters with assessment points and no direct work budget | Zero bonus. Echo stays at 10. |
-| Bad work | Two full local jobs. Echo first sponsors a peer check, then supplies a wrong key. | Echo 20 to 10. Sigma 20 to 10 through recall. Nova completes the replacement. |
-
-The first two cases are isolated verifier and scoring fixtures. They make no live requests. The third runs the normal scheduler with an extra fictional writer. The app has no public review endpoint.
 
 ## How it works
 
 - **identity.py** defines owner-approved permissions. Local agents sign action envelopes with Ed25519. A card is tied to the public key. Selection excludes unavailable and same-owner workers, prioritizes fewer confirmed faults, then trust and job count. On every third run job count comes before trust.
 - **agents.py** builds seeded word problems for internal tests and Safety Lab only. A small supervised nearest-neighbor classifier compares word-pair counts against three labeled examples to identify the numbers. The solver sees text only. Arithmetic and a separate known-answer item are checked independently. This is a constrained offline model.
-- **core.py** bounds integers, rejects duplicate equations, and holds ambiguous answers. Each assessment earns 10. Verified Atlas jobs earn 10 each up to 30. A sponsor shares only its direct points in proportion to job counts, up to three jobs per pair and 10 per job. Received bonuses cannot be lent again. Total credit is capped at 100, then halved per confirmed fault. Trust Recall removes outgoing endorsements from a sponsor with a fault, inspired by retracted sources. The sum of all scores is not conserved.
+- **core.py** bounds integers, rejects duplicate equations, and holds ambiguous answers. Passing an initial calibration earns 10 points. Verified Atlas jobs earn 10 each up to 30. A sponsor shares only its direct points in proportion to job counts, up to three jobs per pair and 10 per job. Received bonuses cannot be lent again. Total credit is capped at 100, then halved per confirmed fault. Trust Recall removes outgoing endorsements from a sponsor with a fault, inspired by retracted sources. The sum of all scores is not conserved.
 - **store.py and hub.py** keep one active assessment per hub. SQLite records identities, nonces, signed evidence, tasks and receipts. Results commit in one transaction after a final state check. A stopped or interrupted job cannot finish on restart. Start a new assessment after a hold.
 - **app.py and web/** serve a local teacher UI. Browser controls poll state. The library shows the latest 30 runs and activity shows the most recent 160 events. Earlier data remains in SQLite.
 
-## Boundaries and optional local model
+## Local storage and limits
 
-Standalone mode is a single-user localhost demo. The same trusted process manages the signing keys and hub. Loopback controls assume a trusted machine. Do not expose this server to a public network. Keep the generated .runtime-v3 directory private. It contains local keys, extracted document text, and the SQLite ledger. Use a separate directory from V2. To start a separate classroom, set RECEIPTS_HOME to a fresh directory before launch. Never include runtime files in a submission.
+Standalone mode is a single-user localhost demo. The same trusted process manages the signing keys and hub. Loopback controls assume a trusted machine. Do not expose this server to a public network. Keep the generated .runtime-v3 directory private. It contains local keys, extracted document text, and the SQLite ledger. To start a separate classroom, set RECEIPTS_HOME to a fresh directory before launch. Never include runtime files in a submission.
