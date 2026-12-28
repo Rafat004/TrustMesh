@@ -61,6 +61,8 @@ function render() {
       ? "Online"
       : "Local hub";
   $("logout").hidden = !state.hosted;
+  $("demoInfo").hidden = !state.demo;
+  if (state.demo && !state.paused) $("connection").textContent = "Demo";
   const remote = state.provider === "openrouter";
   $("provider").textContent = remote ? "OpenRouter" : "Local AI";
   $("engine").textContent = remote ? "Free models only" : "Qwen 3 · 4B";
@@ -365,26 +367,47 @@ $("reveal").onclick = () => {
     show ? "Hide password" : "Show password",
   );
 };
+$("mode").onclick = () => {
+  const demo = !$("privateFields").hidden;
+  $("privateFields").hidden = demo;
+  $("password").value = "";
+  $("password").disabled = demo;
+  $("password").required = !demo;
+  if ($("password").type === "text") $("reveal").click();
+  $("welcomeTitle").textContent = demo ? "Try TrustMesh" : "Welcome back!";
+  $("welcomeText").textContent = demo
+    ? "Open a fresh, one-hour demo. No password or email verification needed."
+    : "Sign in to your saved classroom.";
+  $("email").autocomplete = demo ? "off" : "username";
+  $("email").value = demo ? "teacher@gmail.com" : "";
+  $("emailLabel").textContent = demo ? "Demo email" : "Email";
+  $("authError").textContent = "";
+  $("signin").querySelector("[type=submit]").textContent = demo
+    ? "Open demo"
+    : "Sign in";
+  $("mode").textContent = demo ? "Private teacher sign-in" : "Back to demo";
+  $("email").focus();
+};
 $("signin").onsubmit = async (e) => {
   e.preventDefault();
   const submit = $("signin").querySelector("[type=submit]");
   if (submit.disabled) return;
-  submit.disabled = true;
-  submit.textContent = "Signing in…";
+  const demo = $("privateFields").hidden;
+  submit.disabled = $("mode").disabled = true;
+  submit.textContent = demo ? "Opening demo…" : "Signing in…";
   $("authError").textContent = "";
   try {
-    await api("login", {
-      email: $("email").value,
-      password: $("password").value,
-    });
+    const email = $("email").value.trim();
+    if (demo) await api("demo", { email });
+    else await api("login", { email, password: $("password").value });
     location.reload();
   } catch (error) {
     $("authError").textContent = error.message;
   } finally {
     $("password").value = "";
     if ($("password").type === "text") $("reveal").click();
-    submit.disabled = false;
-    submit.textContent = "Sign in";
+    submit.disabled = $("mode").disabled = false;
+    submit.textContent = demo ? "Open demo" : "Sign in";
   }
 };
 $("logout").onclick = async () => {

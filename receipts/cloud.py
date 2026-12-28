@@ -93,6 +93,9 @@ class Postgres:
         return self.conn.cursor(row_factory=records).execute(query, args)
 
 
+DEMO_EMAIL = "teacher@gmail.com"
+
+
 class Teachers:
     def __init__(self, url, key, emails, secret, pool):
         self.url = url.rstrip("/")
@@ -111,6 +114,7 @@ class Teachers:
         self.lock = RLock()
         self.hubs = {}
         self.sessions = {}
+        self.demos = {}  # Guest tokens never resolve to a Supabase identity.
 
     @classmethod
     def configured(cls):
@@ -129,6 +133,34 @@ class Teachers:
             os.environ["APP_SECRET"],
             pool,
         )
+
+    def _prune_demos(self):
+        now = time.monotonic()
+        for token, (expiry, _) in list(self.demos.items()):
+            if expiry <= now:
+                self.logout(token)
+
+    def demo(self, email):
+        if email.strip().lower() != DEMO_EMAIL or DEMO_EMAIL not in self.allowed:
+            raise HTTPException(403, "Use the demo email or choose private sign-in.")
+        with self.lock:
+            self._prune_demos()
+            if len(self.demos) >= 32:
+                raise HTTPException(429, "All demo spaces are in use. Try again later.")
+            guest = Hub(None, material=secrets.token_bytes(32))
+            guest.is_demo = True
+            token = secrets.token_urlsafe(32)
+            self.demos[token] = (time.monotonic() + 3600, guest)
+            return token
+
+    def logout(self, token):
+        with self.lock:
+            self.sessions.pop(token, None)
+            demo = self.demos.pop(token, None)
+            if demo:
+                # Cancel outstanding work. The in-memory database lives only
+                # until the last in-flight request or worker releases the hub.
+                demo[1].control("All", True)
 
     def login(self, email, password):
         denied = HTTPException(401, "Sign-in failed. Use an invited teacher account.")
@@ -161,6 +193,9 @@ class Teachers:
 
     def resolve(self, token):
         with self.lock:
+            self._prune_demos()
+            if token in self.demos:
+                return self.demos[token][1]
             expiry, tenant = self.sessions.get(token, (0, None))
             if expiry <= time.time():
                 return None

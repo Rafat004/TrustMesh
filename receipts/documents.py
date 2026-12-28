@@ -148,6 +148,14 @@ def add_document(store, data, title):
     ident = hashlib.sha256(data).hexdigest()
     title = " ".join(title.split())[:90] or "Untitled chapter"
     with store.tx() as db:
+        if (
+            getattr(store, "is_demo", False)
+            and db.execute(
+                "SELECT count(*) FROM documents WHERE id != ?", (ident,)
+            ).fetchone()[0]
+            >= 3
+        ):
+            raise ValueError("This demo holds up to three chapters.")
         db.execute(
             "INSERT OR IGNORE INTO documents VALUES(?,?,?)",
             (ident, title, json.dumps(pages)),

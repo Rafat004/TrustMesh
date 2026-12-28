@@ -23,25 +23,36 @@
       </div>
       <form id="signin">
         <div class="eyebrow">TrustMesh · Teacher workspace</div>
-        <h2>Welcome back!</h2>
-        <p>Sign in to your workspace.</p>
+        <h2 id="welcomeTitle">Try TrustMesh</h2>
+        <p id="welcomeText">
+          Open a fresh, one-hour demo. No password or email verification needed.
+        </p>
         <label
-          >Email<input type="email" id="email" autocomplete="username" required
-        /></label>
-        <label for="password">Password</label>
-        <div class="pw">
-          <input
-            type="password"
-            id="password"
-            autocomplete="current-password"
+          ><span id="emailLabel">Demo email</span
+          ><input
+            type="email"
+            id="email"
+            value="teacher@gmail.com"
+            autocomplete="off"
             required
-          />
-          <button type="button" id="reveal" aria-label="Show password">
-            Show
-          </button>
+        /></label>
+        <div id="privateFields" hidden>
+          <label for="password">Password</label>
+          <div class="pw">
+            <input
+              type="password"
+              id="password"
+              autocomplete="current-password"
+              disabled
+            />
+            <button type="button" id="reveal" aria-label="Show password">
+              Show
+            </button>
+          </div>
         </div>
         <p id="authError" role="alert"></p>
-        <button type="submit" class="primary">Sign in</button>
+        <button type="submit" class="primary">Open demo</button>
+        <button type="button" id="mode">Private teacher sign-in</button>
       </form>
     </dialog>
     <header>
@@ -69,6 +80,10 @@
     </header>
     <main class="wrap">
       <div id="notice" role="alert"></div>
+      <div id="demoInfo" hidden>
+        Demo classroom · Up to 3 chapters and 5 assessments. Download your work
+        before signing out or the one-hour session ends.
+      </div>
       <div id="paused" hidden>
         Network paused. Resume to start a new assessment.
         <button data-resume>Resume all</button>

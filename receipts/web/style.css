@@ -1030,3 +1030,20 @@ dialog .stats {
 #signin label[for="password"] {
   margin-bottom: 0;
 }
+
+#signin #mode {
+  margin-top: 18px;
+  border: 0;
+  color: var(--blue);
+  font-size: 14px;
+  background: transparent;
+}
+#demoInfo {
+  margin: 14px 0;
+  padding: 10px 16px;
+  border-radius: 15px;
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}

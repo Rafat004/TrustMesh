@@ -19,8 +19,11 @@ from .inference import MODEL
 WEB = Path(__file__).parent / "web"
 
 
-class Login(BaseModel):
+class DemoLogin(BaseModel):
     email: str = Field(max_length=254)
+
+
+class Login(DemoLogin):
     password: str = Field(min_length=1, max_length=512)
 
 
@@ -61,6 +64,7 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
                 return JSONResponse({"detail": "Local dashboard only"}, status_code=403)
         if request.url.path.startswith("/api/") and request.url.path not in (
             "/api/login",
+            "/api/demo",
             "/api/logout",
         ):
             request.state.hub = (
@@ -98,7 +102,17 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
     def login(credentials: Login, response: Response):
         if not teachers:
             raise HTTPException(404)
-        token = teachers.login(credentials.email, credentials.password)
+        return session_cookie(
+            response, teachers.login(credentials.email, credentials.password)
+        )
+
+    @app.post("/api/demo")
+    def open_demo(credentials: DemoLogin, response: Response):
+        if not teachers:
+            raise HTTPException(404)
+        return session_cookie(response, teachers.demo(credentials.email))
+
+    def session_cookie(response, token):
         response.set_cookie(
             "teacher",
             token,
@@ -112,8 +126,7 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
     @app.post("/api/logout")
     def logout(request: Request, response: Response):
         if teachers:
-            with teachers.lock:
-                teachers.sessions.pop(request.cookies.get("teacher"), None)
+            teachers.logout(request.cookies.get("teacher"))
         response.delete_cookie("teacher", secure=True, httponly=True, samesite="strict")
         return {"ok": True}
 
@@ -123,6 +136,7 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
             request.state.hub.state(),
             provider=provider,
             hosted=bool(teachers),
+            demo=request.state.hub.is_demo,
         )
 
     @app.post("/api/documents")

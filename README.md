@@ -8,9 +8,9 @@ Give TrustMesh a fictional textbook chapter. Atlas chooses a researcher, writer,
 
 ## Try the hosted app
 
-The app is deployed on Render with Supabase. The free service may take a minute to wake up. Sign in with the designated test account `teacher@gmail.com` if you have private access. The submission excludes passwords and API keys. To run the same classroom without a login, follow [Manual setup](#manual-setup).
+The app is deployed on Render with Supabase. The free service may take a minute to wake up. Leave **`teacher@gmail.com`** in the demo email field and click **Open demo**. No password, mailbox access or verification code is needed. This is a public demo label. It never opens a saved teacher account.
 
-Use only fictional content. All users of a shared test account can see its history and control its agents.
+Each browser session has a fresh classroom for up to one hour, three chapters and five assessments. Download exports before signing out. A server restart also ends the session. Use fictional material only. Generation uses the shared free model quota. The three Safety Lab checks work independently of that quota.
 
 1. Open **Agent Network** and click a character to see its owner, permissions, assignments and trust score.
 2. Open **Create Assessment**, choose **Use sample chapter** and set **Questions** to 3. Choose **Generate assessment** to follow assignments on the map.

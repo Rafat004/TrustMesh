@@ -117,3 +117,44 @@ def test_batched_grounding(tmp_path, monkeypatch):
     assert calls == ["write", "verify"]
     assert hub.state()["runs"][0]["status"] == "Review"
     assert not hub.state()["receipts"]
+
+
+def test_isolated_email_demo(monkeypatch):
+    from receipts.cloud import DEMO_EMAIL
+
+    teacher = Teachers("https://example.invalid", "public", DEMO_EMAIL, "x" * 32, None)
+    app = create_app(teachers=teacher, host="demo.example", remote=True)
+    params = dict(
+        transport=httpx.ASGITransport(app=app),
+        base_url="https://demo.example",
+        headers={"X-Receipts": "teacher", "Origin": "https://demo.example"},
+    )
+
+    async def flow():
+        async with httpx.AsyncClient(**params) as a, httpx.AsyncClient(**params) as b:
+            for client in (a, b):
+                assert (
+                    await client.post("/api/demo", json={"email": DEMO_EMAIL})
+                ).status_code == 200
+            assert not teacher.hubs and not teacher.sessions
+            assert (await a.post("/api/sample")).status_code == 200
+            await a.post("/api/control/All/stop")
+            first = (await a.get("/api/state")).json()
+            other = (await b.get("/api/state")).json()
+            assert first["demo"] and first["paused"] and len(first["documents"]) == 1
+            assert other["demo"] and not other["paused"] and not other["documents"]
+            assert first["cards"]["Atlas"]["id"] != other["cards"]["Atlas"]["id"]
+            assert (await b.post("/api/case/fake-reviews")).json()["passed"]
+            await a.post("/api/logout")
+            assert len(teacher.demos) == 1
+            assert (await a.get("/api/state")).status_code == 401
+            import time
+
+            now = time.monotonic()
+            with monkeypatch.context() as m:
+                m.setattr("receipts.cloud.time.monotonic", lambda: now + 3601)
+                teacher._prune_demos()
+            assert not teacher.demos
+            assert (await b.get("/api/state")).status_code == 401
+
+    asyncio.run(flow())

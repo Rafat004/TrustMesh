@@ -29,9 +29,13 @@ class Store:
     def __init__(self, root, roster=ROSTER, postgres=None, material=None):
         self.lock = RLock()
         if postgres is None:
-            root = Path(root)
-            root.mkdir(exist_ok=True, parents=True)
-            self.db = sqlite3.connect(root / "ledger.sqlite", check_same_thread=False)
+            if root is None and material is not None:
+                database = ":memory:"
+            else:
+                root = Path(root)
+                root.mkdir(exist_ok=True, parents=True)
+                database = root / "ledger.sqlite"
+            self.db = sqlite3.connect(database, check_same_thread=False)
             self.db.row_factory = sqlite3.Row
         else:
             self.db = postgres

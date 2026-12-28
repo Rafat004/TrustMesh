@@ -15,6 +15,8 @@ class Halted(Exception):
 
 
 class Hub(Store):
+    is_demo = False
+
     def __init__(self, root, delay=1.4, roster=ROSTER, **storage):
         super().__init__(root, roster, **storage)
         self.delay = delay
@@ -119,6 +121,11 @@ class Hub(Store):
 
     def launch(self, options, background=True):
         with self.tx() as db:
+            if (
+                self.is_demo
+                and db.execute("SELECT count(*) FROM runs").fetchone()[0] >= 5
+            ):
+                raise ValueError("This demo has reached its five-assessment limit.")
             if db.execute("SELECT 1 FROM runs WHERE status='Running'").fetchone():
                 raise ValueError("One assessment is already running")
             rid = db.execute(

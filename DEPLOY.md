@@ -19,6 +19,10 @@ Render generates APP_SECRET on creation. Keep it stable between deployments. It 
 4. Check the deployed /health route, then sign in and load the fictional sample. Run a three-question mixed assessment. Review source evidence before approval. Sign out and sign back in to confirm persistence. Each teacher has a separate PostgreSQL schema. No existing local data is uploaded.
 5. Run the three isolated safety demonstrations. These use temporary data. They do not consume OpenRouter quota.
 
+## Public demo
+
+Including `teacher@gmail.com` in TEACHER_EMAILS enables the public **Open demo** button. The demo uses that literal label to create a temporary in-memory classroom, without authenticating a Supabase user or sending mail. Each browser session is separate. The server limits the demo to 32 concurrent sessions, one hour each, three documents and five assessments per session. Live generation shares the process-wide free request budget. Keep private work behind **Private teacher sign-in**.
+
 ## Limits
 
 Use one Render process and one replica. This prototype uses a per-process request guard (15 per minute, 45 per rolling day, reset on restart), and up to eight attempts per assessment. Provider quotas apply independently. Free model availability varies. Usage shows the latest 60 attempts for the signed-in teacher. A zero token count can indicate an unsuccessful attempt without a usage report. The free service can spin down. Restarting ends login sessions and stops unfinished generation. Review drafts expire after 30 minutes.
