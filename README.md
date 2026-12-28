@@ -51,8 +51,8 @@ The bad-work check uses a known arithmetic answer so the fault is provable. A di
 Use Python 3.11 or 3.12 and Git. Local mode uses SQLite and opens without a teacher login. **No API key, database service or model is needed for Safety Lab or the automated tests.**
 
 ```sh
-git clone https://github.com/Rafat004/RECEIPT.git
-cd RECEIPT
+git clone https://github.com/Rafat004/TrustMesh.git
+cd TrustMesh
 ```
 
 ### Windows PowerShell
