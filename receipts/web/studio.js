@@ -14,7 +14,7 @@ function assessmentRow(r) {
     r.options.grade +
     " · " +
     r.options.count +
-    " questions · " +
+    (r.options.count === 1 ? " question · " : " questions · ") +
     r.options.format +
     '</p><span class="tag ' +
     (["Stopped", "Held"].includes(label) ? "bad" : "") +
@@ -32,7 +32,7 @@ function assessmentRow(r) {
 
 function studioRender() {
   renderHistory();
-  const current = state.runs[0],
+  const current = latestRun(),
     running = current?.status === "Running";
   const chosen = $("doc").value;
   $("doc").innerHTML =
@@ -51,60 +51,17 @@ function studioRender() {
       .join("");
   $("doc").value = chosen || state.documents[0]?.id || "";
   $("doc").onchange();
-  $("generate").disabled = running || state.paused || state.cards.Atlas.stopped;
+  $("generate").disabled = running || unavailable();
   $("generate").textContent = running
     ? "Working…"
-    : state.paused
-      ? "Paused"
+    : unavailable()
+      ? "Resume required agents"
       : "Generate assessment →";
   $("progress").innerHTML = current ? quizRow(current) : "";
-  const jobs = state.jobs.filter((j) => j.run === current?.id).reverse();
-  const latest = state.events.find((e) => e.run === current?.id);
-  const steps =
-    current && !current.options.document
-      ? ["write", "solve", ...(current.options.peer ? ["review"] : [])]
-      : ["extract", "write", "verify", "coach"];
-  const names = {
-    extract: "Research",
-    write: "Writer",
-    solve: "Solver",
-    review: "Peer",
-    verify: "Verifier",
-    coach: "Coach",
-  };
-  const nodes = ["plan", ...steps].map((act, i) => {
-    const j = jobs.filter((j) => j.action === act).at(-1);
-    const n = i ? j?.worker : "Atlas";
-    const caption = i ? names[act] : "Planner";
-    const active =
-      running &&
-      n &&
-      (latest?.actor === n || latest?.title.startsWith(n + " selected"));
-    return (
-      '<div class="node ' +
-      (active ? "pulse" : "") +
-      '">' +
-      (n
-        ? button('data-agent="' + n + '"', avatar(n))
-        : '<span class="ghost">?</span>') +
-      "<small>" +
-      caption +
-      "</small></div>"
-    );
-  });
-  $("graph").innerHTML =
-    '<div class="chain">' +
-    nodes.join("") +
-    '</div><div class="netcaption">' +
-    (running
-      ? safe(latest?.title || "Planning")
-      : current
-        ? "Quiz " + current.id + " · " + current.status
-        : "Atlas will choose the team when you start.") +
-    "</div>";
+  $("studioMap").innerHTML = miniature();
   $("feed").innerHTML =
     state.events.map(eventRow).join("") ||
-    '<div class="empty"><b>Ready to assemble your team</b><p>Choose a chapter, then generate a quiz. Watch each decision here, including any drafts that need revision.</p></div>';
+    '<div class="empty"><b>Ready to assemble your team</b><p>Choose a chapter, then generate an assessment. Watch each decision here, including any drafts that need revision.</p></div>';
 }
 function trouble(e) {
   $("notice").textContent = e.message;
@@ -155,7 +112,6 @@ $("drop").ondrop = (e) => {
   e.preventDefault();
   if (e.dataTransfer.files.length) importPDF(e.dataTransfer.files[0]);
 };
-$("maths").onclick = () => document.querySelector("[data-tab=network]").click();
 function distribution() {
   $("medium").value = +$("num").value - $("easy").value - $("hard").value;
 }
@@ -194,7 +150,7 @@ $("generate").onclick = async () => {
     $("generate").disabled = true;
     await api("assessment", data);
     await refresh();
-    if (innerWidth < 850) $("graph").scrollIntoView({ behavior: "smooth" });
+    go("network");
   } catch (e) {
     $("generate").disabled = false;
     trouble(e);
@@ -383,7 +339,7 @@ function renderHistory() {
           c.score +
           "</b><small>" +
           c.jobs +
-          " jobs</small></button>",
+          (c.jobs === 1 ? " job</small></button>" : " jobs</small></button>"),
       )
       .join("") +
     "<p>Open a worker to trace their points. Direct work can fund peer credit. Recalled endorsements and exam points cannot.</p>" +

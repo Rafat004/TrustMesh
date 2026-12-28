@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9fd5ff"/><stop offset=".65" stop-color="#def6ff"/><stop offset="1" stop-color="#fff4ea"/></linearGradient>
+<linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#a3dbfb"/><stop offset="1" stop-color="#b6c6ff"/></linearGradient>
+<linearGradient id="cloud" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".35"/></linearGradient>
+<path id="c" fill="url(#cloud)" d="M0 61q0-22 29-21C28-3 93-18 105 27q37-8 38 20 20-3 24 14Z"/>
+<path id="t" d="M0 0l-15 32h7l-15 26h17v14H6V58h17L8 32h7Z"/>
+<path id="s" fill="white" d="M0-11Q1-1 9 0 1 1 0 11-1 1-9 0-1-1 0-11"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v460H0z"/>
+<use href="#c" x="-54" y="93"/><use href="#c" transform="translate(745 140) scale(1.4)"/>
+<use href="#c" transform="translate(491 38) scale(.57)"/><use href="#c" transform="translate(183 210) scale(.64)"/>
+<use href="#c" transform="translate(296 274) scale(1.9)" opacity=".6"/>
+<use href="#s" x="313" y="82"/><use href="#s" x="585" y="180"/><use href="#s" x="86" y="221"/><use href="#s" x="800" y="83"/><use href="#s" x="357" y="318"/>
+<path fill="#bcddfb" d="M0 326 120 262Q135 252 155 264L303 360 508 381 665 306 735 321 844 254 900 290V460H0Z"/>
+<path fill="url(#hill)" d="M0 287Q77 295 187 368T575 377Q770 316 900 325V460H0Z"/>
+<g fill="#9ab5ef"><use href="#t" x="45" y="273"/><use href="#t" transform="translate(77 312) scale(.65)"/><use href="#t" x="817" y="289"/><use href="#t" transform="translate(858 248) scale(1.7)"/></g>
+<path fill="#99b0f5" d="M0 320Q83 328 224 392T605 411Q805 378 900 305V460H0Z"/>
+<path fill="#829ae8" d="M0 409Q150 342 413 433T900 374V460H0Z"/>
+<g fill="#758cdb"><use href="#t" transform="translate(16 318) scale(1.65)"/><use href="#t" x="62" y="362"/><use href="#t" transform="translate(877 322) scale(1.42)"/><use href="#t" x="838" y="362"/></g>
+<path fill="#c4d0ff" d="M0 410Q80 385 245 430T592 436Q790 389 900 428V460H0Z"/>
+</svg>

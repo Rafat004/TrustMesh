@@ -19,13 +19,6 @@ from .inference import MODEL
 WEB = Path(__file__).parent / "web"
 
 
-class Quiz(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    theme: Literal["School", "Market", "Sports"] = "School"
-    peer: bool = False
-    model: bool = False
-
-
 class Login(BaseModel):
     email: str = Field(max_length=254)
     password: str = Field(min_length=1, max_length=512)
@@ -126,20 +119,11 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
 
     @app.get("/api/state")
     def state(request: Request):
-        model = "" if remote else os.getenv("RECEIPTS_MODEL", "")
         return dict(
             request.state.hub.state(),
             provider=provider,
             hosted=bool(teachers),
-            model=model if "cloud" not in model.lower() else "",
         )
-
-    @app.post("/api/quiz")
-    def quiz(options: Quiz, request: Request):
-        hub = request.state.hub
-        if options.model and (remote or not os.getenv("RECEIPTS_MODEL")):
-            raise HTTPException(409, "No local model configured")
-        return {"id": hub.start(**options.model_dump())}
 
     @app.post("/api/documents")
     async def upload(request: Request, title: str):
@@ -212,7 +196,7 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
                 for r in db.execute("SELECT * FROM receipts WHERE run=?", (rid,))
             ]
         headers = {
-            "Content-Disposition": f'attachment; filename="quiz-{rid}-{kind}.{"json" if kind == "json" else "pdf"}"'
+            "Content-Disposition": f'attachment; filename="TrustMesh-{rid}-{kind}.{"json" if kind == "json" else "pdf"}"'
         }
         if kind == "json":
             return JSONResponse(run, headers=headers)

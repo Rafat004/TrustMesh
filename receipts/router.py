@@ -26,9 +26,7 @@ def reserve():
         while _recent and now - _recent[0] >= 86400:
             _recent.popleft()
         if len(_recent) >= 45 or sum(now - t < 60 for t in _recent) >= 15:
-            raise ValueError(
-                "App request budget reached. Try later or use offline maths."
-            )
+            raise ValueError("App request budget reached. Try later.")
         _recent.append(now)
 
 
@@ -58,7 +56,7 @@ def catalog():
     except (httpx.HTTPError, KeyError, ValueError, TypeError):
         names = []
     if not names:
-        raise ValueError("No supported free model available. Try offline maths.")
+        raise ValueError("No supported free model available. Please try again later.")
     return names
 
 
@@ -196,7 +194,7 @@ class Router:
                         )
                     problem = None
         raise ValueError(
-            "Free models busy or app retry limit reached. Try again later or use offline maths."
+            "Free models busy or app retry limit reached. Try again later."
         )
 
 
@@ -229,6 +227,11 @@ def generate(hub, rid, opt, pool, pages, levels, writer, wc, verifier, vc, log, 
                     "multiple_choice": mcq,
                 }
             )
+        log(
+            writer,
+            "Writing questions",
+            f"Drafting {len(items)} from the selected passages.",
+        )
         drafts, wm = router.batch(
             "write",
             items,
@@ -270,6 +273,11 @@ def generate(hub, rid, opt, pool, pages, levels, writer, wc, verifier, vc, log, 
                 }
                 for k, r in pending.items()
             ]
+            log(
+                verifier,
+                "Blind verification",
+                f"Answering {len(questions)} without seeing the key.",
+            )
             answers, vm = router.batch(
                 "verify",
                 questions,

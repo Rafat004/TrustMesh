@@ -114,8 +114,10 @@ def candidate(passage, pages, level, opt, mcq, seed, prior, data=None):
         or not re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", quote, re.IGNORECASE)
     ):
         return None, "Answer missing from cited text"
-    if f" {norm(key)} " in f" {norm(text)} " or len(text.split()) < 6:
+    if f" {norm(key)} " in f" {norm(text)} ":
         return None, "Question reveals the answer"
+    if len(text.split()) < 6:
+        return None, "Question needs at least six words"
     if any(
         SequenceMatcher(None, norm(r["text"]), norm(text)).ratio() > 0.87 for r in prior
     ):

@@ -36,8 +36,17 @@ class Hub(Store):
             for r in runs:
                 r["result"] = json.loads(r["result"]) if r["result"] else None
                 r["options"] = json.loads(r["options"])
+            cards = self.profiles()
+            preview = {}
+            ordinal = runs[0]["id"] + 1 if runs else 1
+            for role in ("extract", "write", "verify", "coach"):
+                try:
+                    preview[role] = discover(cards, "Atlas", role, ordinal)[0]
+                except ValueError:
+                    preview[role] = None
             return {
-                "cards": self.profiles(),
+                "preview": preview,
+                "cards": cards,
                 "usage": records(
                     "SELECT * FROM usage_log ORDER BY stamp DESC LIMIT 60"
                 ),
@@ -111,7 +120,7 @@ class Hub(Store):
     def launch(self, options, background=True):
         with self.tx() as db:
             if db.execute("SELECT 1 FROM runs WHERE status='Running'").fetchone():
-                raise ValueError("One quiz is already running")
+                raise ValueError("One assessment is already running")
             rid = db.execute(
                 "INSERT INTO runs VALUES(NULL,'Running',?,NULL,?) RETURNING id",
                 (json.dumps(options), time.time()),
@@ -120,7 +129,7 @@ class Hub(Store):
             self.event(
                 rid,
                 "Atlas",
-                "Quiz planned",
+                "Assessment planned" if "document" in options else "Quiz planned",
                 options["theme"]
                 + (
                     " · textbook assessment"
@@ -296,6 +305,6 @@ class Hub(Store):
             self.event(
                 rid,
                 "Atlas",
-                "Quiz delivered",
+                "Assessment released",
                 f"{len(approved)} verified contracts. Teacher key available.",
             )

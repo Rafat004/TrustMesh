@@ -172,3 +172,22 @@ def test_no_answer_leak(monkeypatch):
     assert (
         inference.blind("Iris chairs the board.", "Who is the chair?", [], 1) == "Iris"
     )
+
+
+def test_short_draft_reason():
+    quote = "The council chose the willow tree to mark the river bank."
+    row, reason = inference.candidate(
+        {"page": 1, "quote": quote},
+        [quote],
+        "Easy",
+        {},
+        False,
+        1,
+        [],
+        data={
+            "question": "Which tree was chosen?",
+            "answer": "willow",
+            "explanation": quote,
+        },
+    )
+    assert row is None and reason == "Question needs at least six words"

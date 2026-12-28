@@ -6,25 +6,40 @@
     <link rel="icon" href="/static/mesh.svg" type="image/svg+xml" />
     <title>TrustMesh · Agent network</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/network.js"></script>
     <script defer src="/static/app.js"></script>
     <link rel="stylesheet" href="/static/studio.css" />
     <script defer src="/static/studio.js"></script>
   </head>
   <body>
     <dialog id="auth">
+      <div class="welcome sky">
+        <div class="brand">
+          <img src="/static/mesh.svg" width="38" alt="" />TrustMesh
+        </div>
+        <h1>Meet your<br />teaching team.</h1>
+        <p>Your agents write and check questions. You decide what to share.</p>
+        <div id="friends"></div>
+      </div>
       <form id="signin">
         <div class="eyebrow">TrustMesh · Teacher workspace</div>
-        <h2>Sign in</h2>
+        <h2>Welcome back!</h2>
+        <p>Sign in to your workspace.</p>
         <label
           >Email<input type="email" id="email" autocomplete="username" required
         /></label>
-        <label
-          >Password<input
+        <label for="password">Password</label>
+        <div class="pw">
+          <input
             type="password"
             id="password"
             autocomplete="current-password"
             required
-        /></label>
+          />
+          <button type="button" id="reveal" aria-label="Show password">
+            Show
+          </button>
+        </div>
         <p id="authError" role="alert"></p>
         <button type="submit" class="primary">Sign in</button>
       </form>
@@ -35,29 +50,39 @@
           <img src="/static/mesh.svg" width="34" height="34" alt="" />TrustMesh
         </div>
         <nav aria-label="Workspace">
-          <button data-tab="studio" class="selected">Create</button>
-          <button data-tab="network">Agents &amp; maths</button
-          ><button data-tab="quizzes">Library</button>
-          <button data-tab="trust">Trust &amp; log</button
-          ><button data-tab="checks">Safety checks</button>
+          <button data-tab="network" class="selected" aria-current="page">
+            Agent Network
+          </button>
+          <button data-tab="studio">Create Assessment</button>
+          <button data-tab="quizzes">Assessment Library</button>
+          <button data-tab="trust">Trust &amp; Reputation</button>
+          <button data-tab="checks">Safety Lab</button>
         </nav>
-        <span id="connection" class="pill">Connecting</span
-        ><button id="pause" class="danger" disabled>Stop all</button>
-        <button id="logout" hidden>Sign out</button>
+        <span id="connection" class="pill">Connecting</span>
+        <button
+          id="logout"
+          aria-label="Sign out"
+          title="Sign out"
+          hidden
+        ></button>
       </div>
     </header>
     <main class="wrap">
       <div id="notice" role="alert"></div>
-      <section id="studio">
+      <div id="paused" hidden>
+        Network paused. Resume to start a new assessment.
+        <button data-resume>Resume all</button>
+      </div>
+      <section id="studio" hidden>
         <div class="intro">
           <div>
             <div class="eyebrow">
               Teacher workspace &nbsp; / &nbsp;
               <span id="provider">AI assessment</span>
             </div>
-            <h1>Create an assessment</h1>
+            <h1>Create Assessment</h1>
           </div>
-          <button id="maths">Try offline maths →</button>
+          <button data-go="network">View network →</button>
         </div>
         <div class="bench">
           <div>
@@ -167,163 +192,74 @@
             </article>
           </div>
           <div>
-            <article class="map">
-              <div class="flag">AGENT NETWORK</div>
-              <div id="graph"></div>
-            </article>
+            <div id="studioMap"></div>
             <div id="progress"></div>
             <article class="panel book">
-              <div class="sectionTitle">
-                <h3>Decision log</h3>
-                <span class="live">LIVE</span>
-              </div>
+              <div class="sectionTitle"><h3>Decision log</h3></div>
               <div id="feed"></div>
             </article>
           </div>
         </div>
       </section>
-      <section id="network" hidden>
+      <section id="network">
         <div class="intro">
           <div>
-            <div class="eyebrow">Teacher workspace</div>
-            <h1>Agent network</h1>
+            <h1>Agent Network</h1>
+            <p>See who’s working together and how each decision is made.</p>
           </div>
-          <div id="totals"></div>
+          <div class="row">
+            <button id="pause" disabled>Stop all</button
+            ><button class="primary" data-go="studio">
+              <span class="plus">+</span> Create assessment
+            </button>
+          </div>
         </div>
-        <div class="grid">
-          <div class="left">
-            <article class="hero">
-              <div class="copy">
-                <div class="flag">GRADE 8 &nbsp; / &nbsp; MATHEMATICS</div>
-                <h2>Build a verified quiz</h2>
-                <p>
-                  Atlas finds a writer and an independent solver to create five
-                  two-step word problems.
-                </p>
-                <div class="row">
-                  <label for="theme" class="sr">Quiz theme</label
-                  ><select id="theme">
-                    <option value="School">School supplies</option>
-                    <option value="Market">Fruit market</option>
-                    <option value="Sports">Sports club</option></select
-                  ><button class="primary" id="start" disabled>
-                    Run quiz &nbsp; →
-                  </button>
-                </div>
-                <label class="option"
-                  ><input type="checkbox" id="peer" /> Add peer review</label
-                >
-                <label class="option" id="modelLabel" hidden
-                  ><input type="checkbox" id="model" /> Local AI rewrite</label
-                >
-              </div>
-              <svg class="art" viewBox="0 0 280 270" aria-hidden="true">
-                <defs>
-                  <pattern
-                    id="dots"
-                    width="14"
-                    height="14"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <circle cx="4" cy="4" r=".9" fill="#8190ff" opacity=".55" />
-                  </pattern>
-                </defs>
-                <rect width="280" height="270" fill="url(#dots)" />
-                <g stroke="#788afc" fill="none">
-                  <ellipse
-                    cx="147"
-                    cy="142"
-                    rx="122"
-                    ry="79"
-                    transform="rotate(-32 147 142)"
-                    stroke-dasharray="4 5"
-                  />
-                  <path
-                    d="M24 79h20m-10-10v20M236 60h14m-7-7v14M87 224h14m-7-7v14"
-                    stroke-width="2"
-                  />
-                </g>
-                <g transform="rotate(12 155 130)">
-                  <rect
-                    x="83"
-                    y="55"
-                    width="123"
-                    height="160"
-                    rx="9"
-                    fill="#4254de"
-                    transform="rotate(-26 145 135)"
-                  />
-                  <rect
-                    x="85"
-                    y="45"
-                    width="123"
-                    height="160"
-                    rx="9"
-                    fill="#92a3ff"
-                    transform="rotate(-13 145 135)"
-                  />
-                  <path
-                    fill="#f8f9ff"
-                    d="M93 42h91l32 32v129l-11-6-11 6-11-6-11 6-11-6-11 6-11-6-11 6-11-6-11 6-13-6z"
-                  />
-                  <path fill="#bdcaff" d="M184 42v32h32" />
-                  <path
-                    stroke="#4963f2"
-                    stroke-width="6"
-                    d="M110 70h44M110 87h69"
-                  />
-                  <path
-                    stroke="#c0caff"
-                    stroke-width="5"
-                    d="M110 122h84M110 139h69M110 156h80M110 173h38"
-                  />
-                  <path
-                    d="M110 105h85"
-                    stroke="#7e8adb"
-                    stroke-dasharray="3 3"
-                  />
-                </g>
-                <circle
-                  cx="203"
-                  cy="177"
-                  r="37"
-                  fill="#80f1c8"
-                  stroke="#192454"
-                  stroke-width="5"
-                />
-                <path
-                  d="m187 177 11 11 21-24"
-                  fill="none"
-                  stroke="#143d43"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </article>
-            <div id="run"></div>
-            <article class="panel">
-              <div class="sectionTitle">
-                <h3>Agent roster</h3>
-                <span id="count"></span>
-              </div>
-              <div id="cards"></div>
-            </article>
-          </div>
-          <article class="panel activity">
+        <div id="run"></div>
+        <div class="networkGrid">
+          <article class="panel sky" id="land">
+            <div class="mapTop">
+              <span id="mapLabel"></span
+              ><button
+                id="expand"
+                aria-label="Expand network"
+                title="Expand network"
+              ></button>
+            </div>
+            <div id="graph"></div>
+            <div class="caption" id="caption"></div>
+          </article>
+          <article class="panel stream">
             <div class="sectionTitle">
-              <h3>Activity</h3>
-              <span class="live" id="live">LIVE</span>
+              <h3 id="streamTitle">Activity</h3>
+              <button id="replay" hidden>Replay</button>
             </div>
             <div id="events"></div>
+            <div id="player" hidden>
+              <button id="prev" aria-label="Previous step">‹</button>
+              <button id="play">Play</button>
+              <button id="next" aria-label="Next step">›</button>
+              <span id="position"></span><button id="exit">Exit</button>
+            </div>
           </article>
         </div>
+        <div class="intro roster">
+          <h2>Agent roster <span id="count"></span></h2>
+          <select id="filter" aria-label="Filter agents">
+            <option>All agents</option>
+            <option>On team</option>
+            <option>Available</option>
+            <option>Stopped</option>
+          </select>
+        </div>
+        <div id="cards"></div>
       </section>
       <section id="trust" hidden>
         <div class="intro">
           <div>
-            <div class="eyebrow">Verified contracts</div>
-            <h1>Trust &amp; decision log</h1>
+            <div class="eyebrow">
+              <span id="totals">Verified contracts</span>
+            </div>
+            <h1>Trust &amp; Reputation</h1>
           </div>
         </div>
         <div class="bench">
@@ -350,14 +286,22 @@
         <div class="intro">
           <div>
             <div class="eyebrow">Teacher workspace</div>
-            <h1>Library</h1>
+            <h1>Assessment Library</h1>
           </div>
         </div>
         <article class="panel book">
           <div class="sectionTitle"><h3>Textbooks</h3></div>
           <div id="books" class="pad"></div>
         </article>
-        <h3>Assessments</h3>
+        <div class="intro">
+          <h2>Assessments</h2>
+          <input
+            id="search"
+            type="search"
+            placeholder="Find an assessment…"
+            aria-label="Search assessments"
+          />
+        </div>
         <p>
           Last 30 runs · Approve a reviewed draft within 30 minutes of starting
           to release it.
@@ -367,8 +311,8 @@
       <section id="checks" hidden>
         <div class="intro">
           <div>
-            <div class="eyebrow">Isolated local fixtures</div>
-            <h1>Safety checks</h1>
+            <div class="eyebrow">Practice classroom</div>
+            <h1>Safety Lab</h1>
           </div>
           <button class="primary" data-case="all">Run all checks</button>
         </div>

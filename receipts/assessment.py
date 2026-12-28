@@ -167,7 +167,7 @@ def decide(hub, rid, approve):
         if db.execute(
             "SELECT 1 FROM contracts WHERE run=? AND expires<?", (rid, time.time())
         ).fetchone():
-            hub.cancel(rid, "Review window expired. Generate a new quiz.", "Held")
+            hub.cancel(rid, "Review window expired. Generate a new assessment.", "Held")
             return
         db.execute("UPDATE runs SET status='Running' WHERE id=?", (rid,))
         hub.event(

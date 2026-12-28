@@ -2,7 +2,7 @@ a,
 #doclink button {
   color: #334acb;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 800;
 }
 a:hover {
   text-decoration: underline;
@@ -25,7 +25,7 @@ a:hover {
   display: block;
   font-size: 13px;
   color: #363f57;
-  font-weight: 600;
+  font-weight: 800;
 }
 .book select,
 .book input:not(.sr) {
@@ -34,10 +34,10 @@ a:hover {
   margin: 6px 0 0;
   padding: 10px 12px;
   font: inherit;
-  background: white;
+  background: #ffffff99;
   color: #192342;
   border: 1px solid #dce1ee;
-  border-radius: 8px;
+  border-radius: 13px;
 }
 .book #drop {
   cursor: pointer;
@@ -49,7 +49,7 @@ a:hover {
   background: #f5f7ff;
   border: 1.5px dashed #a3b0fb;
   border-radius: 10px;
-  font-weight: 400;
+  font-weight: 650;
 }
 #drop:hover,
 #drop:focus-within {
@@ -85,7 +85,7 @@ a:hover {
   background: #f5f6fa;
 }
 .book small {
-  font-weight: 400;
+  font-weight: 650;
 }
 .book .primary {
   width: 100%;
@@ -96,78 +96,6 @@ a:hover {
 .pad p {
   font-size: 12px;
   text-align: center;
-}
-.map {
-  padding: 23px;
-  margin-bottom: 18px;
-  color: white;
-  border-radius: 16px;
-  background: radial-gradient(ellipse at top right, #33439c, #172455 74%);
-}
-.map .flag {
-  color: #b9c8ff;
-}
-.chain {
-  display: flex;
-  justify-content: space-between;
-  position: relative;
-  margin: 28px 0 20px;
-}
-.chain:before {
-  content: "";
-  position: absolute;
-  top: 20px;
-  width: 86%;
-  left: 7%;
-  border-top: 2px dashed #93a6ee;
-}
-.node {
-  position: relative;
-  width: 19%;
-  text-align: center;
-}
-.node button {
-  display: block;
-  padding: 0;
-  margin: auto;
-  background: none;
-  color: white;
-  font-size: 13px;
-}
-.node .avatar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.node small {
-  color: #c1cffd;
-  display: block;
-  margin-top: 2px;
-}
-.ghost {
-  border: 1px dashed #8fa6ff;
-  background: #2c4089;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  margin: 0 auto 25px;
-  width: 37px;
-  height: 37px;
-  font-size: 19px;
-}
-.pulse svg {
-  border-radius: 11px;
-  animation: flow 1.2s infinite alternate;
-}
-@keyframes flow {
-  to {
-    box-shadow: 0 0 0 6px #86f1c580;
-  }
-}
-.netcaption {
-  border-top: 1px solid #ffffff33;
-  padding-top: 14px;
-  color: #dfe5ff;
 }
 #progress .item {
   margin-bottom: 18px;
@@ -223,18 +151,6 @@ dialog,
 .item {
   overflow-wrap: anywhere;
 }
-@media (max-width: 1040px) {
-  nav {
-    gap: 9px;
-    margin-left: 0;
-  }
-  .bar {
-    gap: 12px;
-  }
-  .bench {
-    gap: 15px;
-  }
-}
 @media (max-width: 860px) {
   .bench {
     grid-template-columns: 1fr;
@@ -253,15 +169,6 @@ dialog,
   }
 }
 @media (max-width: 600px) {
-  nav {
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-    justify-content: space-between;
-  }
-  nav button {
-    padding: 8px 0;
-  }
   .sourceRow {
     grid-template-columns: 1fr;
   }
@@ -274,25 +181,6 @@ dialog,
   .book .sectionTitle .tag {
     font-size: 11px;
   }
-  .node button {
-    font-size: 11px;
-  }
-  .node small {
-    font-size: 10px;
-  }
-  .chain:before {
-    top: 14px;
-  }
-  .ghost {
-    width: 29px;
-    height: 29px;
-  }
-  .agent {
-    font-size: 12px;
-  }
-  .agent strong {
-    font-size: 12px;
-  }
 }
 .score {
   display: grid;
@@ -300,7 +188,7 @@ dialog,
   grid-template-columns: 110px 1fr 30px 50px;
   align-items: center;
   gap: 10px;
-  background: white;
+  background: #ffffff99;
   padding: 10px 0;
 }
 .score:hover {
@@ -309,7 +197,7 @@ dialog,
 .scale {
   height: 8px;
   background: #eef0fa;
-  border-radius: 8px;
+  border-radius: 13px;
   overflow: hidden;
 }
 .scale i {
@@ -339,90 +227,98 @@ dialog,
 #ledger p {
   padding: 7px 0;
 }
-@media (max-width: 1100px) {
-  nav {
-    gap: 7px;
-  }
-  .bar {
-    gap: 9px;
-  }
-  nav button {
-    font-size: 13px;
-  }
+
+.mini {
+  padding: 20px 10px 0;
+  justify-content: space-around;
+  gap: 2px;
 }
-@media (max-width: 600px) {
-  nav {
-    gap: 4px;
-  }
-  nav button {
-    font-size: 11px;
-  }
-  .score {
-    gap: 4px;
-    grid-template-columns: 96px 1fr 30px 45px;
-  }
+.mini button {
+  padding: 4px;
+  border: none;
+  background: none;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .pulse svg {
-    animation: none;
-  }
-}
-#auth {
-  width: min(420px, 92vw);
-}
-#auth label {
+.mini small {
   display: block;
-  font-weight: 600;
-  margin: 16px 0;
+  color: var(--muted);
 }
-#auth input {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  font: inherit;
-  border: 1px solid #cbd3e5;
-  border-radius: 8px;
-  margin-top: 5px;
+.mini > span {
+  overflow-wrap: anywhere;
+  font-size: 11px;
 }
-#authError {
-  color: #b12236;
+.score {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0;
 }
-#auth button {
-  width: 100%;
+.scale i {
+  background: linear-gradient(90deg, #5a70ff, #9f74ee);
 }
 #scores {
   overflow-wrap: anywhere;
 }
-@media (max-width: 1120px) {
-  .bar {
-    flex-wrap: wrap;
+.book .sectionTitle {
+  flex-wrap: wrap;
+}
+#feed .empty {
+  padding: 20px 0;
+}
+#drop {
+  min-height: 135px;
+}
+#checks > p {
+  margin-bottom: 18px;
+}
+#cases .item {
+  border-left: 5px solid #8875f1;
+}
+#cases .item:nth-child(2) {
+  border-color: #2397ec;
+}
+#cases .item:last-child {
+  border-color: #22bf9d;
+}
+#cases details {
+  max-height: 370px;
+  overflow: auto;
+}
+#cases .item p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .score {
+    gap: 4px;
+    font-size: 13px;
+    grid-template-columns: 100px 1fr 30px 45px;
   }
-  .bar nav {
-    order: 4;
-    width: 100%;
-    justify-content: space-between;
+  .mini button {
+    font-size: 11px;
   }
-  .brand {
-    margin-right: auto;
+  .mini .robot {
+    width: 39px;
   }
-  .bar {
-    padding-top: 10px;
+  .mini button small {
+    font-size: 9px;
   }
-  .bar nav button {
-    padding: 8px 1px;
+  .mini {
+    padding-inline: 3px;
+  }
+  .pad,
+  .book .sectionTitle {
+    padding: 15px;
+  }
+  .item {
+    padding: 16px;
+  }
+  .book .sectionTitle h3 {
+    font-size: 16px;
   }
 }
-@media (max-width: 480px) {
-  .bar button {
-    padding: 7px;
-  }
-  .bar nav button {
-    font-size: 10px;
-  }
-  .bar {
-    gap: 5px;
-  }
-  .brand {
-    font-size: 20px;
-  }
+#doclink button {
+  border: 0;
+  margin-top: 4px;
 }
