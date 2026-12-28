@@ -1047,3 +1047,33 @@ dialog .stats {
   font-size: 13px;
   text-align: center;
 }
+
+.watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #3449d2;
+  background: #ffffffb8;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+}
+.watch:hover {
+  background: #e4ecff;
+  text-decoration: none;
+}
+#signin .watch {
+  width: 100%;
+  margin-top: 16px;
+  border-color: #d2ddff;
+}
+#signin #mode {
+  margin-top: 5px;
+}
+@media (max-width: 700px) {
+  .intro .row .watch {
+    width: 100%;
+  }
+}

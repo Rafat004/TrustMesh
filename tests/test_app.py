@@ -2,7 +2,7 @@ import asyncio
 
 from httpx import ASGITransport, AsyncClient
 
-from receipts.app import create_app
+from TrustMesh.app import create_app
 
 
 def test_api(tmp_path):
@@ -12,7 +12,13 @@ def test_api(tmp_path):
 async def check_api(tmp_path):
     transport = ASGITransport(app=create_app(tmp_path, 0))
     async with AsyncClient(transport=transport, base_url="http://localhost") as client:
-        assert (await client.get("/")).status_code == 200
+        home = await client.get("/")
+        assert home.status_code == 200 and 'href="/demo"' in home.text
+        film = await client.get("/demo")
+        assert film.status_code == 200 and "demo.js" in film.text
+        assert "img-src 'self' data:" in film.headers["content-security-policy"]
+        for asset in ("demo.css", "demo.js", "sky.svg", "nunito.woff2"):
+            assert (await client.get("/static/" + asset)).status_code == 200
         assert (await client.post("/api/sample", json={})).status_code == 403
         client.headers.update({"X-Receipts": "teacher"})
         assert (await client.post("/api/quiz", json={})).status_code == 404

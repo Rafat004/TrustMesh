@@ -1,7 +1,7 @@
 import time
 
-from receipts import agents
-from receipts.hub import Hub
+from TrustMesh import agents
+from TrustMesh.hub import Hub
 
 
 def test_stories():

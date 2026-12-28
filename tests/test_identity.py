@@ -1,7 +1,7 @@
 import pytest
 
-from receipts.identity import discover, sign, verify
-from receipts.store import Store
+from TrustMesh.identity import discover, sign, verify
+from TrustMesh.store import Store
 
 
 def test_discovery(tmp_path):

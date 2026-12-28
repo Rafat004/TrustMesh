@@ -1,6 +1,6 @@
 import pytest
 
-from receipts.cases import CASES, run_case
+from TrustMesh.cases import CASES, run_case
 
 
 @pytest.mark.parametrize("case", CASES)

@@ -3,11 +3,11 @@ import uuid
 
 import httpx
 
-from receipts.app import create_app
-from receipts.cloud import Teachers
-from receipts.documents import add_document, sample
-from receipts.hub import Hub
-from receipts.router import Router, eligible
+from TrustMesh.app import create_app
+from TrustMesh.cloud import Teachers
+from TrustMesh.documents import add_document, sample
+from TrustMesh.hub import Hub
+from TrustMesh.router import Router, eligible
 
 
 def test_restrict_catalog():
@@ -78,7 +78,7 @@ def test_batched_grounding(tmp_path, monkeypatch):
     hub = Hub(tmp_path, 0)
     doc = add_document(hub, sample(), "Island")
     monkeypatch.setattr(
-        "receipts.router.catalog", lambda: ["writer:free", "check:free"]
+        "TrustMesh.router.catalog", lambda: ["writer:free", "check:free"]
     )
     calls = []
 
@@ -120,7 +120,7 @@ def test_batched_grounding(tmp_path, monkeypatch):
 
 
 def test_isolated_email_demo(monkeypatch):
-    from receipts.cloud import DEMO_EMAIL
+    from TrustMesh.cloud import DEMO_EMAIL
 
     teacher = Teachers("https://example.invalid", "public", DEMO_EMAIL, "x" * 32, None)
     app = create_app(teachers=teacher, host="demo.example", remote=True)
@@ -152,7 +152,7 @@ def test_isolated_email_demo(monkeypatch):
 
             now = time.monotonic()
             with monkeypatch.context() as m:
-                m.setattr("receipts.cloud.time.monotonic", lambda: now + 3601)
+                m.setattr("TrustMesh.cloud.time.monotonic", lambda: now + 3601)
                 teacher._prune_demos()
             assert not teacher.demos
             assert (await b.get("/api/state")).status_code == 401

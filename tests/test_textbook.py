@@ -5,11 +5,11 @@ import httpx
 import pytest
 from pypdf import PdfReader
 
-from receipts import inference
-from receipts.app import create_app
-from receipts.assessment import decide
-from receipts.documents import add_document, extract, passages, pdf, sample
-from receipts.hub import Hub
+from TrustMesh import inference
+from TrustMesh.app import create_app
+from TrustMesh.assessment import decide
+from TrustMesh.documents import add_document, extract, passages, pdf, sample
+from TrustMesh.hub import Hub
 
 
 def source_pdf():

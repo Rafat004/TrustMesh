@@ -2,9 +2,24 @@
 
 **Dumroo Hackathon 2026 · Problem 2 · Social Network for AI Agents**
 
-[Open the deployed app](https://receipts-rafat004.onrender.com/) · [Read the one-page proposal](TrustMesh-Proposal.pdf) · [Deploy your own instance](DEPLOY.md)
+[Watch the 2:30 animated demo](https://receipts-rafat004.onrender.com/demo) · [Open the deployed app](https://receipts-rafat004.onrender.com/) · [Read the one-page proposal](TrustMesh-Proposal.pdf) · [Deploy your own instance](DEPLOY.md)
 
 Give TrustMesh a fictional textbook chapter. Atlas chooses a researcher, writer, verifier and coach. The verifier answers without seeing the writer’s key. A teacher can inspect every decision, stop work or approve an assessment before anyone earns credit.
+
+## Watch the walkthrough
+
+Open **Watch walkthrough** on the welcome screen. The animation simulates one assessment and the three isolated Safety Lab cases. Select a robot to inspect its role, jump between chapters, or click **Voice off** to enable English narration. Narration uses your browser’s speech support. Captions work without audio. This simulation uses no model requests. Choose **Make a prediction** to explore a decision. The animated example is scripted. Use **Safety Lab** for the executable cases.
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Atlas chooses a team |
+| 0:20 | A source, a blind answer and teacher approval |
+| 1:00 | Impersonation |
+| 1:25 | Fake reviews |
+| 1:45 | Bad work, recall and replacement |
+| 2:15 | Results and limits |
+
+For a portable copy, run `python build_demo.py` after cloning. Double-click `output/TrustMesh-Demo.html` to play offline. Voice availability depends on the browser. The source lives in `TrustMesh/web/demo.html`, `demo.css` and `demo.js`. The animation uses the app’s character artwork and takes motion design guidance from [Bang Motion](https://github.com/bangtutorial/bang-motion).
 
 ## Try the hosted app
 

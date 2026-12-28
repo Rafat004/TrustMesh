@@ -84,6 +84,8 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
         )
+        if request.url.path in ("/demo", "/static/demo.html"):
+            response.headers["Content-Security-Policy"] += "; img-src 'self' data:"
         return response
 
     @app.exception_handler(ValueError)
@@ -93,6 +95,10 @@ def create_app(root=None, delay=1.4, teachers=None, remote=False, host=None):
     @app.get("/")
     def index():
         return FileResponse(WEB / "index.html")
+
+    @app.get("/demo")
+    def demo_film():
+        return FileResponse(WEB / "demo.html")
 
     @app.get("/health")
     def health():

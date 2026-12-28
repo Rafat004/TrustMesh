@@ -2,7 +2,7 @@ import argparse
 import json
 import sys
 
-from receipts.cases import CASES, run_case
+from TrustMesh.cases import CASES, run_case
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="TrustMesh local classroom")
@@ -21,7 +21,7 @@ if __name__ == "__main__":
     import uvicorn
     from dotenv import load_dotenv
 
-    from receipts.app import create_app
+    from TrustMesh.app import create_app
 
     load_dotenv(interpolate=False)
     hosted = os.getenv("RECEIPTS_DEPLOY") == "render" or os.getenv("RENDER") == "true"
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     teachers = None
     host = None
     if hosted:
-        from receipts.cloud import Teachers
+        from TrustMesh.cloud import Teachers
 
         host = os.environ["RENDER_EXTERNAL_HOSTNAME"]
         teachers = Teachers.configured()

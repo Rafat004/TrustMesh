@@ -1,6 +1,6 @@
 import json
 
-from receipts.core import breakdown, calibration, verdict, writer_check
+from TrustMesh.core import breakdown, calibration, verdict, writer_check
 
 
 def test_maths():
